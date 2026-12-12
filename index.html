@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FROSTBIT 2027 — Pixel Christmas &amp; New Year Celebration</title>
+  <meta
+    name="description"
+    content="An interactive 16-bit pixelated Christmas and New Year celebration featuring falling pixel snow, animated Santa with reindeer, a pixel Christmas tree decorator, and a holiday wish wall."
+  />
+  <meta property="og:title" content="FROSTBIT 2027 — Pixel Christmas & New Year Celebration" />
+  <meta
+    property="og:description"
+    content="Watch pixelated Santa and his reindeer soar through falling snow, launch New Year pixel fireworks, decorate a pixel tree, and send holiday postcards."
+  />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap"
+    rel="stylesheet"
+    referrerpolicy="no-referrer"
+  />
+</head>
+<body data-mode="christmas">
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- Global crisp pixel snowfall overlay -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Strict 3-Zone Top Bar Contract -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#sky" class="brand-wordmark">FROSTBIT 2027</a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#sky" class="nav-link">Sleigh Sky</a>
+        <a href="#countdowns" class="nav-link">Countdowns</a>
+        <a href="#tree" class="nav-link">Pixel Tree</a>
+        <a href="#wishes" class="nav-link">Wish Wall</a>
+      </nav>
+
+      <div class="header-cta-wrap">
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          Menu
+        </button>
+        <button id="header-wish-cta" type="button" class="btn-primary">
+          Send a Wish
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+    <a href="#sky">Sleigh Sky</a>
+    <a href="#countdowns">Countdowns</a>
+    <a href="#tree">Pixel Tree</a>
+    <a href="#wishes">Wish Wall</a>
+  </nav>
+
+  <main id="main">
+    <!-- Hero: Pixelated Santa, Reindeer & Snowfall Interactive Diorama -->
+    <section id="sky" class="section section-hero">
+      <div class="container">
+        <div class="section-header">
+          <p class="kicker">Season Greetings · Christmas &amp; New Year 2027</p>
+          <h1 id="hero-heading" class="hero-title">
+            Merry Pixel Christmas &amp; Happy New Year
+          </h1>
+          <p class="hero-lead">
+            Watch Santa and his four reindeer glide over the snowy pixel village.
+            Click anywhere in the night sky to drop gifts onto the cabins or switch
+            to New Year Eve for midnight pixel fireworks.
+          </p>
+        </div>
+
+        <div class="hero-stage">
+          <div class="hero-canvas-wrap">
+            <canvas
+              id="hero-canvas"
+              data-testid="hero-canvas"
+              role="img"
+              aria-label="Animated 16-bit pixel winter village with falling snow, glowing cabins, and Santa flying in a sleigh pulled by four galloping reindeer."
+            ></canvas>
+          </div>
+
+          <div class="scene-toolbar">
+            <div class="toolbar-group">
+              <div class="segmented" role="group" aria-label="Holiday celebration mode">
+                <button
+                  type="button"
+                  class="seg-btn"
+                  data-mode-btn="christmas"
+                  aria-pressed="true"
+                >
+                  Christmas Eve
+                </button>
+                <button
+                  type="button"
+                  class="seg-btn"
+                  data-mode-btn="newyear"
+                  aria-pressed="false"
+                >
+                  New Year Eve
+                </button>
+              </div>
+
+              <button id="sky-action-btn" type="button" class="btn-primary">
+                Drop Gift
+              </button>
+
+              <span id="scene-metric" class="scene-metric" aria-live="polite">
+                0 gifts delivered · Click sky to drop gifts
+              </span>
+            </div>
+
+            <div class="toolbar-group">
+              <span class="toolbar-label">Snowfall</span>
+              <div class="segmented" role="group" aria-label="Snowfall intensity">
+                <button type="button" class="seg-btn" data-snow-btn="light" aria-pressed="false">
+                  Light
+                </button>
+                <button type="button" class="seg-btn" data-snow-btn="cozy" aria-pressed="true">
+                  Cozy
+                </button>
+                <button type="button" class="seg-btn" data-snow-btn="blizzard" aria-pressed="false">
+                  Blizzard
+                </button>
+                <button type="button" class="seg-btn" data-snow-btn="off" aria-pressed="false">
+                  Off
+                </button>
+              </div>
+
+              <button
+                id="music-toggle-btn"
+                type="button"
+                class="btn-secondary"
+                aria-pressed="false"
+              >
+                Play Music
+              </button>
+
+              <button
+                id="motion-toggle-btn"
+                type="button"
+                class="btn-secondary"
+                aria-pressed="true"
+              >
+                Motion: On
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Dual Holiday Pixel Countdowns -->
+    <section id="countdowns" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="kicker">01. Live Holiday Clocks</p>
+          <h2 class="section-title">Counting Down Every Pixel Second</h2>
+          <p class="section-desc">
+            Track the hours until Christmas morning and the stroke of midnight for the New Year.
+          </p>
+        </div>
+
+        <div class="countdown-grid">
+          <article
+            id="countdown-xmas-card"
+            class="countdown-card is-highlighted"
+            data-holiday="christmas"
+          >
+            <div class="countdown-card-head">
+              <h3 class="countdown-card-title">Christmas Day</h3>
+              <p id="xmas-subtitle" class="countdown-card-sub">December 25 · Local Time</p>
+            </div>
+            <div class="countdown-digits" aria-label="Time remaining until Christmas Day">
+              <div class="digit-cell">
+                <span id="xmas-days" class="digit-value">00</span>
+                <span class="digit-unit">Days</span>
+              </div>
+              <div class="digit-cell">
+                <span id="xmas-hours" class="digit-value">00</span>
+                <span class="digit-unit">Hours</span>
+              </div>
+              <div class="digit-cell">
+                <span id="xmas-mins" class="digit-value">00</span>
+                <span class="digit-unit">Minutes</span>
+              </div>
+              <div class="digit-cell">
+                <span id="xmas-secs" class="digit-value">00</span>
+                <span class="digit-unit">Seconds</span>
+              </div>
+            </div>
+          </article>
+
+          <article id="countdown-ny-card" class="countdown-card" data-holiday="newyear">
+            <div class="countdown-card-head">
+              <h3 class="countdown-card-title">New Year's Day</h3>
+              <p id="ny-subtitle" class="countdown-card-sub">January 1 · Midnight</p>
+            </div>
+            <div class="countdown-digits" aria-label="Time remaining until New Year's Day">
+              <div class="digit-cell">
+                <span id="ny-days" class="digit-value">00</span>
+                <span class="digit-unit">Days</span>
+              </div>
+              <div class="digit-cell">
+                <span id="ny-hours" class="digit-value">00</span>
+                <span class="digit-unit">Hours</span>
+              </div>
+              <div class="digit-cell">
+                <span id="ny-mins" class="digit-value">00</span>
+                <span class="digit-unit">Minutes</span>
+              </div>
+              <div class="digit-cell">
+                <span id="ny-secs" class="digit-value">00</span>
+                <span class="digit-unit">Seconds</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Pixel Christmas Tree Decorator -->
+    <section id="tree" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="kicker">02. Interactive Workshop</p>
+          <h2 class="section-title">Decorate the Pixel Pine</h2>
+          <p class="section-desc">
+            Pick an ornament and click any branch on the evergreen to hang it. Click an existing
+            ornament to take it down — your design saves automatically.
+          </p>
+        </div>
+
+        <div class="tree-layout">
+          <div class="tree-canvas-card">
+            <canvas
+              id="tree-canvas"
+              data-testid="tree-canvas"
+              role="img"
+              aria-label="Interactive pixel art Christmas tree canvas. Click on the pine branches to add or remove ornaments."
+            ></canvas>
+            <div class="tree-meta-row">
+              <span id="tree-ornament-count">9 ornaments on tree</span>
+              <span>Saved locally</span>
+            </div>
+          </div>
+
+          <div class="tree-controls-panel">
+            <div class="control-block">
+              <h3 class="control-heading">Choose Ornament</h3>
+              <div class="ornament-grid" role="group" aria-label="Ornament palette">
+                <button type="button" class="ornament-btn" data-ornament-type="red" aria-pressed="true">
+                  <span class="swatch swatch-red" aria-hidden="true"></span>
+                  <span>Red Bauble</span>
+                </button>
+                <button type="button" class="ornament-btn" data-ornament-type="gold" aria-pressed="false">
+                  <span class="swatch swatch-gold" aria-hidden="true"></span>
+                  <span>Gold Bauble</span>
+                </button>
+                <button type="button" class="ornament-btn" data-ornament-type="blue" aria-pressed="false">
+                  <span class="swatch swatch-blue" aria-hidden="true"></span>
+                  <span>Ice Blue</span>
+                </button>
+                <button type="button" class="ornament-btn" data-ornament-type="candy" aria-pressed="false">
+                  <span class="swatch swatch-candy" aria-hidden="true"></span>
+                  <span>Candy Cane</span>
+                </button>
+                <button type="button" class="ornament-btn" data-ornament-type="star" aria-pressed="false">
+                  <span class="swatch swatch-star" aria-hidden="true"></span>
+                  <span>Gold Star</span>
+                </button>
+                <button type="button" class="ornament-btn" data-ornament-type="bell" aria-pressed="false">
+                  <span class="swatch swatch-bell" aria-hidden="true"></span>
+                  <span>Jingle Bell</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <h3 class="control-heading">Tree Controls</h3>
+              <div class="tree-action-row">
+                <button id="tree-lights-btn" type="button" class="btn-secondary" aria-pressed="true">
+                  Lights: On
+                </button>
+                <button id="tree-auto-btn" type="button" class="btn-secondary">
+                  Auto-Decorate
+                </button>
+                <button id="tree-clear-btn" type="button" class="btn-secondary">
+                  Clear Tree
+                </button>
+              </div>
+            </div>
+
+            <p id="tree-status" class="tree-status-line" aria-live="polite">
+              Click any pine branch to place or remove an ornament.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Holiday Postcard & Wish Wall -->
+    <section id="wishes" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="kicker">03. Holiday Postcards</p>
+          <h2 class="section-title">Pin a Pixel Wish for the New Year</h2>
+          <p class="section-desc">
+            Leave a warm Christmas greeting or New Year hope on the community board with your
+            favorite 16-bit postage stamp.
+          </p>
+        </div>
+
+        <div class="wish-layout">
+          <form id="wish-form" class="composer-panel" novalidate>
+            <div class="field-row-2">
+              <div class="field">
+                <label for="wish-author">Your Name</label>
+                <input
+                  id="wish-author"
+                  name="author"
+                  type="text"
+                  maxlength="40"
+                  placeholder="e.g. Clara"
+                  required
+                />
+                <span id="wish-author-error" class="field-error" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <label for="wish-location">City (Optional)</label>
+                <input
+                  id="wish-location"
+                  name="location"
+                  type="text"
+                  maxlength="32"
+                  placeholder="e.g. Oslo"
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="wish-category">Occasion</label>
+              <select id="wish-category" name="category">
+                <option value="christmas">Christmas Greeting</option>
+                <option value="newyear">New Year 2027 Wish</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Pixel Stamp</label>
+              <input id="wish-stamp-value" type="hidden" value="sleigh" />
+              <div class="stamp-picker" role="group" aria-label="Postcard stamp">
+                <button type="button" class="stamp-choice-btn" data-stamp-choice="sleigh" aria-pressed="true">
+                  <span class="stamp-svg-slot"></span>
+                  <span>Sleigh</span>
+                </button>
+                <button type="button" class="stamp-choice-btn" data-stamp-choice="tree" aria-pressed="false">
+                  <span class="stamp-svg-slot"></span>
+                  <span>Pine</span>
+                </button>
+                <button type="button" class="stamp-choice-btn" data-stamp-choice="snowman" aria-pressed="false">
+                  <span class="stamp-svg-slot"></span>
+                  <span>Snowman</span>
+                </button>
+                <button type="button" class="stamp-choice-btn" data-stamp-choice="fireworks" aria-pressed="false">
+                  <span class="stamp-svg-slot"></span>
+                  <span>Fireworks</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="wish-message">Your Holiday Wish</label>
+              <textarea
+                id="wish-message"
+                name="message"
+                rows="3"
+                maxlength="220"
+                placeholder="Share a warm thought for Christmas or 2027..."
+                required
+              ></textarea>
+              <span id="wish-message-error" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="preview-card" aria-label="Live postcard preview">
+              <div id="wish-preview-stamp" class="wish-stamp-frame"></div>
+              <div class="preview-body">
+                <p id="wish-preview-message" class="preview-message"></p>
+                <p id="wish-preview-meta" class="preview-meta"></p>
+              </div>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="btn-primary">Pin Postcard</button>
+              <p id="wish-form-status" class="form-status" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <div class="board-column">
+            <div class="board-toolbar">
+              <div class="segmented" role="group" aria-label="Filter holiday postcards">
+                <button type="button" class="seg-btn" data-wish-filter="all" aria-pressed="true">
+                  All Wishes
+                </button>
+                <button type="button" class="seg-btn" data-wish-filter="christmas" aria-pressed="false">
+                  Christmas
+                </button>
+                <button type="button" class="seg-btn" data-wish-filter="newyear" aria-pressed="false">
+                  New Year
+                </button>
+              </div>
+              <span id="wish-count" class="wish-count">4 postcards</span>
+            </div>
+
+            <div id="wish-list" class="wish-grid" data-testid="wish-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#sky" class="brand-wordmark">FROSTBIT 2027</a>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#sky">Sleigh Sky</a>
+        <a href="#countdowns">Countdowns</a>
+        <a href="#tree">Pixel Tree</a>
+        <a href="#wishes">Wish Wall</a>
+      </nav>
+      <p class="footer-copy">Crafted in crisp 16-bit pixels · Happy Holidays &amp; Happy New Year</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
